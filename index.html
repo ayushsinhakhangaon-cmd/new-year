@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TUMHARADOST</title>
+<!-- WhatsApp preview card: site online karne ke baad og:image mein poora link likho, jaise https://aapki-site.netlify.app/preview.png -->
+<meta property="og:title" content="Tumhare liye ek surprise gift hai! 🎁">
+<meta property="og:description" content="Tap karke apna gift kholo | TUMHARADOST">
+<meta property="og:image" content="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="screen" id="start">
+  <h1 class="brand d3">TUMHARADOST</h1>
+  <p>Aapke dost ki taraf se ek khaas tohfa 🎁</p>
+  <button class="gold" id="startBtn">🎉 Start karein</button>
+</section>
+<section class="screen" id="gift" hidden>
+  <h1 class="brand d3">TUMHARADOST</h1>
+  <h2>Tumhare liye ek surprise gift hai!</h2>
+  <button id="giftBox" aria-label="Gift kholo">🎁</button>
+  <p>👆 Gift box ko tap karo</p>
+</section>
+<section class="screen" id="party" hidden>
+  <h2 class="hny d3">Happy New Year</h2>
+  <div class="big year d3">2027</div>
+  <div id="load" role="status"><div id="loadBox" hidden><p>Loading…</p><div class="bar"><i></i></div></div></div>
+</section>
+
+<div id="drops" aria-hidden="true"></div>
+<main id="site" hidden style="position:relative;z-index:2">
+  <header>
+    <div class="logo big d3">TUMHARADOST</div>
+    <h1 id="heroTitle" class="d3"></h1>
+    <p id="heroSub"></p>
+  </header>
+  <div class="grid" id="hero"></div>
+
+  <h2 class="sec">Aap kis mauke ke liye wish karna chahte ho?</h2>
+  <div class="chips" id="occ"></div>
+
+  <div class="card" id="form">
+    <label id="customBox" hidden>Mauke ka naam<input id="custom" maxlength="40" placeholder="Jaise: Diwali, Exam, Nayi Job"></label>
+    <label>Apna naam likho<input id="from" maxlength="30" placeholder="Aapka naam"></label>
+    <label>Dost ka naam (chaho to likho)<input id="to" maxlength="30" placeholder="Dost ka naam"></label>
+    <label>Kya message dena chahte ho?<textarea id="msg" rows="3" maxlength="300" placeholder="Apne dil ki baat likho, ya neeche se chuno"></textarea></label>
+    <p style="margin-bottom:10px">💡 Message suggestion (tap karo):</p>
+    <div id="sugg"></div>
+  </div>
+
+  <h2 class="sec" id="timerTitle"></h2>
+  <div class="clock" id="clock" role="timer"></div>
+
+  <div class="row">
+    <button class="gold" id="make">🎁 Wish banao</button>
+    <button id="testBtn">🤝 Dosti test karo</button>
+  </div>
+  <section class="card" id="feedback">
+    <h3>💬 Feedback do</h3>
+    <label>Naam (chaho to)<input id="fbName" maxlength="30"></label>
+    <label>Aapko site kaisi lagi?<textarea id="fbText" rows="3" maxlength="500"></textarea></label>
+    <div class="row" style="margin-top:6px"><button class="gold" id="fbSend">📨 Feedback bhejo</button><a class="btn" id="fbWa" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" id="fbIg" target="_blank" rel="noopener" hidden>Instagram</a></div>
+    <p id="fbNote" aria-live="polite" style="margin-top:12px"></p>
+  </section>
+  <footer>TUMHARADOST 💛 Dosti se badi koi wish nahi<br>© 2027 Mr. A. All rights reserved.<br>
+    <button id="ownerBtn" style="margin-top:16px;font-size:12px;padding:6px 14px">🔒 Owner</button>
+    <div id="owner" hidden style="max-width:280px;margin:14px auto"><input type="password" id="pin" placeholder="Owner password" aria-label="Owner password"><button id="pinGo" style="margin-top:12px">Dekho</button><p id="count" style="margin-top:10px"></p></div>
+  </footer>
+</main>
+
+<div class="modal" id="wishModal" role="dialog" aria-modal="true" aria-label="Aapki wish" hidden>
+  <div class="box">
+    <div id="sealed"><button class="close" data-close>✕</button>
+      <p style="margin-top:44px">Is balloon mein kuch band hai… tap karke bahar nikalo! 👇</p>
+      <button id="balloon" aria-label="Balloon phodo">2027</button>
+    </div>
+    <div class="card" id="card" hidden><button class="close" data-close>✕</button>
+      <h3 class="d3" id="wishHead"></h3>
+      <p id="wishText"></p>
+      <p class="shayari" id="shayari"></p>
+      <p id="sign"></p>
+      <div id="shareBox">
+        <h3 style="font-size:22px">✅ Aapki wish taiyaar hai!</h3>
+        <div class="row" style="margin-top:8px"><a class="btn wa" id="wa" target="_blank" rel="noopener">💬 WhatsApp par share karein</a><button class="gold" id="copy">🔗 Link copy karein</button></div>
+        <p id="linkNote" style="font-size:13px;margin-top:14px;overflow-wrap:anywhere"></p>
+      </div>
+      <button class="gold" id="mine" hidden>✨ Apni wish banao</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="testModal" role="dialog" aria-modal="true" aria-label="Dosti test" hidden>
+  <div class="box card"><button class="close" data-close>✕</button>
+    <h3 style="margin:30px 0 14px">🤝 Dosti Test</h3>
+    <div class="pair" id="pair"><button aria-pressed="true">👦👧 Boy–Girl</button><button aria-pressed="false">👧👧 Girl–Girl</button><button aria-pressed="false">👦👦 Boy–Boy</button></div>
+    <label>Pehla naam<input id="n1" maxlength="30"></label>
+    <label>Doosra naam<input id="n2" maxlength="30"></label>
+    <button class="gold" id="run">✨ Test karo</button>
+    <div id="result" aria-live="polite" hidden><div class="d3" id="score"></div><div class="meter"><i id="fill"></i></div><h3 id="verdict" style="margin-top:14px"></h3><p id="line"></p></div>
+    <p style="font-size:12px;color:var(--mute);margin-top:16px">Sirf masti ke liye: result random hota hai.</p>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

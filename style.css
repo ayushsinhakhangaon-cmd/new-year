@@ -1,0 +1,67 @@
+:root{--bg:#0a0b22;--ink:#f7f4ff;--mute:#bdbbe0;--a:#ffcf5c;--b:#ff5d8f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--b) 30%,#1c1f55),var(--bg) 65%) fixed var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.big{font-family:"Playfair Display",Georgia,serif;line-height:1.2}
+button,.btn{font:600 15px Poppins,system-ui,sans-serif;cursor:pointer;border-radius:40px;border:0;background:#2a2e66;color:var(--ink);padding:12px 22px;box-shadow:0 6px 0 #14163a,0 12px 24px #0007;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #14163a}
+.gold{background:linear-gradient(135deg,#ffe7a8,#ffb52e);color:#2a1a00;box-shadow:0 6px 0 #a86a00,0 12px 30px #ffb52e55}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.d3{font-weight:900;color:var(--a);text-shadow:0 1px 0 #d99a20,0 2px 0 #c58a18,0 3px 0 #b07a12,0 4px 0 #9b6b0d,0 5px 0 #875c09,0 6px 0 #734e06,0 12px 24px #000a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:20px;perspective:900px}
+.brand{font-size:clamp(30px,9.5vw,88px);letter-spacing:.04em;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-14deg) rotateX(6deg)}50%{transform:rotateY(14deg) rotateX(-4deg)}}
+#startBtn{font-size:20px;padding:18px 46px}
+#party>*{animation:pop 1s cubic-bezier(.2,1.6,.4,1) both;position:relative;z-index:31}
+@keyframes pop{from{transform:scale(.1) rotateX(80deg);opacity:0}}
+.hny{font-size:clamp(34px,10vw,84px)}
+.year{font-size:clamp(100px,32vw,260px);line-height:1}
+#load{width:min(320px,80vw);min-height:60px}
+.bar{height:10px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+#load.on i{width:100%;transition:width 2s linear}
+main{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+header{text-align:center;margin:10px 0 26px}
+.logo{font-size:clamp(24px,6vw,36px)}
+#heroTitle{font-size:clamp(34px,9vw,66px);margin-top:18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));perspective:900px}
+.card{background:linear-gradient(145deg,#262a63ee,#141638ee);border:1px solid #ffffff22;border-top-color:#ffffff55;border-radius:22px;padding:22px;box-shadow:0 18px 40px #0009;transform-style:preserve-3d;transition:transform .15s}
+.card h3{color:var(--a);margin-bottom:6px;font-size:21px}
+.sec{text-align:center;margin:48px 0 18px;font-size:clamp(25px,6vw,36px)}
+.chips{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.chips button{border-radius:18px;padding:14px 6px}
+.chips button span{display:block;font-size:30px}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,var(--a),var(--b));color:#1a0b1c}
+#form{margin-top:26px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:12px 14px;border-radius:14px;border:1px solid #ffffff33;background:#0c0e2a;color:var(--ink);font:16px Poppins,system-ui,sans-serif;box-shadow:inset 0 4px 10px #0008}
+#sugg{display:grid;gap:12px;margin-bottom:8px}
+#sugg button{border-radius:14px;text-align:left;font-weight:400}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto;text-align:center}
+.clock div{background:linear-gradient(#32377a,#1a1d4a);border-radius:16px;padding:14px 2px;box-shadow:0 7px 0 #0e1030,0 14px 26px #0008}
+.clock b{display:block;font-size:clamp(24px,8vw,44px);color:var(--a);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:30px}
+footer{text-align:center;color:var(--mute);margin-top:56px}
+.drop{position:fixed;top:-50px;pointer-events:none;z-index:1;animation:fall linear infinite;opacity:.75}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.modal{position:fixed;inset:0;z-index:20;background:#05061aee;overflow-y:auto;padding:20px 14px;display:flex;perspective:1000px}
+.box{margin:auto;width:min(520px,100%);text-align:center;position:relative;animation:pop .7s both}
+.close{position:absolute;top:8px;right:8px;padding:6px 14px;z-index:2}
+#balloon{width:min(250px,65vw);aspect-ratio:4/5;margin:26px auto 60px;display:flex;align-items:center;justify-content:center;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 26%,#fff9,transparent 18%),radial-gradient(circle at 40% 35%,#ff8fb4,#e0245e 55%,#7d0a35);box-shadow:inset -18px -24px 40px #0006,0 30px 60px #ff2e7755;font:900 clamp(48px,15vw,70px) "Playfair Display",Georgia,serif;color:#fff;position:relative;animation:float 2.2s ease-in-out infinite;padding:0}
+#balloon::after{content:"";position:absolute;top:100%;left:50%;width:2px;height:70px;background:#fff8}
+@keyframes float{50%{margin-top:8px;margin-bottom:78px;transform:rotate(4deg)}}
+#card h3{font-size:clamp(24px,7vw,34px);margin:16px 0}
+#wishText{white-space:pre-wrap;overflow-wrap:anywhere}
+.shayari{white-space:pre-line;font:700 18px "Playfair Display",Georgia,serif;color:#ffe29a;border-block:1px solid #ffcf5c66;padding:14px 0;margin:16px 0}
+.pair{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
+.pair button[aria-pressed=true]{background:var(--a);color:#211400}
+#score{font-size:64px;margin-top:16px}
+.meter{height:14px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));transition:width 1.2s}
+
+#giftBox{font-size:clamp(150px,55vw,260px);line-height:1.15;background:none;box-shadow:none;padding:0;animation:shake 1.4s ease-in-out infinite;filter:drop-shadow(0 30px 35px #ff5d8f88)}
+@keyframes shake{0%,60%,100%{transform:rotate(0) scale(1)}70%{transform:rotate(-9deg) scale(1.06)}80%{transform:rotate(9deg) scale(1.08)}90%{transform:rotate(-5deg)}}
+.wa{background:#1fae54;box-shadow:0 6px 0 #0d6b31}
+#feedback{margin-top:56px}
