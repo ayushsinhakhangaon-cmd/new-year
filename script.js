@@ -1,5 +1,5 @@
 /* config.js na ho ya usme galti ho, tab bhi site aur WhatsApp button chalein */
-const CFG=Object.assign({WHATSAPP_NUMBER:'',INSTAGRAM_ID:'',SCRIPT_URL:'',SITE_URL:''},typeof CONFIG==='undefined'?{}:CONFIG);
+const CFG=Object.assign({WHATSAPP_NUMBER:'919508855944',INSTAGRAM_ID:'code_wallah001',SCRIPT_URL:'',SITE_URL:''},typeof CONFIG==='undefined'?{}:CONFIG);
 Object.keys(CFG).forEach(k=>CFG[k]=String(CFG[k]).trim());
 if(CFG.SITE_URL&&!/^[a-z]+:\/\//i.test(CFG.SITE_URL))CFG.SITE_URL='https://'+CFG.SITE_URL; /* https:// bhool gaye ho to */
 const $=id=>document.getElementById(id);
@@ -145,7 +145,7 @@ if(num){$('fbWa').hidden=false;$('fbWa').onclick=e=>{e.preventDefault();if(fille
 if(ig){$('fbIg').hidden=false;$('fbIg').onclick=e=>{e.preventDefault();if(filled())viaIg()}}
 $('fbSend').onclick=async()=>{const note=$('fbNote');if(!filled())return;
  /* SCRIPT_URL nahi hai to seedha WhatsApp / Instagram */
- if(!CFG.SCRIPT_URL){if(num)viaWa();else if(ig)viaIg();else note.textContent='Feedback abhi chalu nahi hai: config.js mein WhatsApp number ya Instagram ID daalein.';return}
+ if(!CFG.SCRIPT_URL){if(num)viaWa();else if(ig)viaIg();return}
  $('fbSend').disabled=true;note.textContent='Bhej rahe hain…';
  try{const r=await api({type:'feedback',name:$('fbName').value.trim(),text:$('fbText').value.trim()});if(!r.ok)throw 0;note.textContent='✅ Shukriya! Aapka feedback pahunch gaya.';$('fbText').value=''}
  catch(e){note.textContent=num||ig?'❌ Nahi gaya. Neeche WhatsApp ya Instagram button se bhejein.':'❌ Nahi gaya. Dobara try karein.'}
