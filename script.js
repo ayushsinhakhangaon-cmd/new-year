@@ -39,10 +39,11 @@ function hero(){const t=now();let ev=null;
 let was=null;
 function tick(){hero();let d=Math.max(0,target-now());
  $('timerTitle').textContent=d===0?(mode==='base'?'🎉 2027 aa gaya! Happy New Year!':'🎉 Aaj hi hai wo khaas din!'):(mode==='base'?'⏳ New Year 2027 aane mein':'⏳ '+$('heroTitle').textContent+' aane mein');
+ $('startClock').textContent=now()<NY?'⏳ 2027 aane mein '+Math.floor((NY-now())/864e5)+' din '+Math.floor((NY-now())/36e5%24)+' ghante '+Math.floor((NY-now())/6e4%60)+' minute':'🎉 2027 aa gaya!';
  $('clock').innerHTML=[[d/864e5,'Din'],[d/36e5%24,'Ghante'],[d/6e4%60,'Minute'],[d/1e3%60,'Second']].map(([v,l])=>'<div><b>'+String(Math.floor(v)).padStart(2,'0')+'</b>'+l+'</div>').join('');
  if(was>0&&d===0&&entered)celebrate(12000);was=d}
 
-O.forEach((o,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+o[1]+'</span>'+o[2];b.onclick=()=>{choose(i);boom(innerWidth/2,innerHeight*.3)};$('occ').appendChild(b)});
+O.forEach((o,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+o[1]+'</span>'+o[2];b.onclick=()=>{choose(i);const f=$(O[i][0]==='other'?'custom':'from');f.focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'center'});boom(innerWidth/2,innerHeight*.25)};$('occ').appendChild(b)});
 
 /* wish */
 function open_(id){$(id).hidden=false;document.body.style.overflow='hidden'}
@@ -136,15 +137,32 @@ const api=body=>fetch(CFG.SCRIPT_URL,{method:'POST',body:JSON.stringify(body)}).
 if(CFG.SCRIPT_URL)api({type:'open'}).catch(()=>{});
 const fbMsg=()=>'TUMHARADOST feedback'+($('fbName').value.trim()?' ('+$('fbName').value.trim()+')':'')+': '+$('fbText').value.trim();
 const num=CFG.WHATSAPP_NUMBER.replace(/\D/g,''),ig=CFG.INSTAGRAM_ID.replace('@','').trim();
-if(num){$('fbWa').hidden=false;$('fbWa').onclick=()=>$('fbWa').href='https://wa.me/'+num+'?text='+encodeURIComponent(fbMsg())}
-if(ig){$('fbIg').hidden=false;$('fbIg').href='https://ig.me/m/'+encodeURIComponent(ig);$('fbIg').onclick=()=>{navigator.clipboard?.writeText(fbMsg()).catch(()=>{});$('fbNote').textContent='Feedback copy karne ki koshish ki hai, Instagram chat mein paste karke send karein.'}}
-$('fbSend').onclick=async()=>{const note=$('fbNote'),text=$('fbText').value.trim();
- if(!text){note.textContent='Pehle feedback likho 🙂';return}
- if(!CFG.SCRIPT_URL){note.textContent=num||ig?'Neeche wale button se bhejein.':'Feedback abhi chalu nahi hai.';return}
+const copyText=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);
+const viaWa=()=>location.href='https://wa.me/'+num+'?text='+encodeURIComponent(fbMsg());
+const viaIg=()=>{copyText(fbMsg()).then(ok=>{$('fbNote').textContent=ok?'Feedback copy ho gaya, Instagram chat mein paste karke send karein.':'Instagram khul raha hai, apna feedback wahan likhein.';setTimeout(()=>location.href='https://ig.me/m/'+encodeURIComponent(ig),900)})};
+const filled=()=>{if($('fbText').value.trim())return true;$('fbNote').textContent='Pehle feedback likho 🙂';$('fbText').focus();return false};
+if(num){$('fbWa').hidden=false;$('fbWa').onclick=e=>{e.preventDefault();if(filled())viaWa()}}
+if(ig){$('fbIg').hidden=false;$('fbIg').onclick=e=>{e.preventDefault();if(filled())viaIg()}}
+$('fbSend').onclick=async()=>{const note=$('fbNote');if(!filled())return;
+ /* SCRIPT_URL nahi hai to seedha WhatsApp / Instagram */
+ if(!CFG.SCRIPT_URL){if(num)viaWa();else if(ig)viaIg();else note.textContent='Feedback abhi chalu nahi hai: config.js mein WhatsApp number ya Instagram ID daalein.';return}
  $('fbSend').disabled=true;note.textContent='Bhej rahe hain…';
- try{const r=await api({type:'feedback',name:$('fbName').value.trim(),text});if(!r.ok)throw 0;note.textContent='✅ Shukriya! Aapka feedback pahunch gaya.';$('fbText').value=''}
- catch(e){note.textContent='❌ Nahi gaya. Dobara try karein.'}
+ try{const r=await api({type:'feedback',name:$('fbName').value.trim(),text:$('fbText').value.trim()});if(!r.ok)throw 0;note.textContent='✅ Shukriya! Aapka feedback pahunch gaya.';$('fbText').value=''}
+ catch(e){note.textContent=num||ig?'❌ Nahi gaya. Neeche WhatsApp ya Instagram button se bhejein.':'❌ Nahi gaya. Dobara try karein.'}
  $('fbSend').disabled=false};
+
+/* Instagram: phone ka share menu, warna link copy karke Instagram */
+$('igShare').onclick=async()=>{const url=$('copy').dataset.t,note=$('linkNote');
+ if(navigator.share){try{await navigator.share({title:'Tumhare liye ek surprise gift hai! 🎁',text:'Tumhare liye ek surprise gift hai! 🎁',url});return}catch(e){if(e.name==='AbortError')return}}
+ const ok=await copyText(url);note.textContent=ok?'✅ Link copy ho gaya. Instagram chat mein paste karke bhejein.':'Yeh link copy karke Instagram par bhejein: '+url;
+ if(ok)setTimeout(()=>location.href='https://www.instagram.com/direct/inbox/',1200)};
+
+/* pehli screen ki sajawat */
+document.querySelectorAll('.floaters').forEach(box=>{for(let k=0;k<18;k++){const e=document.createElement('span');e.textContent=['🎈','✨','🎊','🎁','⭐','🎆','💛'][k%7];
+ e.style.cssText=`left:${(k*5.6+Math.random()*4)%94}%;font-size:${22+Math.random()*30}px;animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*12}s`;box.appendChild(e)}});
+const startShow=()=>{if($('start').hidden&&$('gift').hidden)return;if(!calm&&!document.hidden)boom(R(W*.08,W*.92),R(H*.06,H*.45))};
+startShow();setInterval(startShow,1100);
+
 $('ownerBtn').onclick=()=>$('owner').hidden=!$('owner').hidden;
 $('pinGo').onclick=async()=>{const c=$('count');if(!CFG.SCRIPT_URL){c.textContent='Pehle config.js mein SCRIPT_URL daalo.';return}
  c.textContent='Dekh rahe hain…';

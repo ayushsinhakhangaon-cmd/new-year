@@ -65,3 +65,20 @@ footer{text-align:center;color:var(--mute);margin-top:56px}
 @keyframes shake{0%,60%,100%{transform:rotate(0) scale(1)}70%{transform:rotate(-9deg) scale(1.06)}80%{transform:rotate(9deg) scale(1.08)}90%{transform:rotate(-5deg)}}
 .wa{background:#1fae54;box-shadow:0 6px 0 #0d6b31}
 #feedback{margin-top:56px}
+
+/* pehli screen */
+#start,#gift{position:relative;overflow:hidden;justify-content:space-evenly;gap:14px;min-height:100svh}
+#start>:not(.floaters),#gift>:not(.floaters){position:relative;z-index:2}
+.floaters{position:absolute;inset:0;pointer-events:none}
+.floaters span{position:absolute;top:100%;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-118svh) rotate(25deg)}}
+.tag{letter-spacing:.14em;color:var(--a);font-weight:600}
+.orb{width:min(82vw,46svh,400px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#ffffff55,#7b3fbf66 38%,#1a1d4acc 72%);border:2px solid #ffcf5c88;box-shadow:0 0 60px #ff5d8f88,inset 0 -20px 50px #0008;animation:sway 5s ease-in-out infinite}
+.orb span{font:700 clamp(18px,5.5vw,28px) "Playfair Display",Georgia,serif}
+.orb b{font:900 clamp(70px,min(25vw,14svh),130px)/1.1 "Playfair Display",Georgia,serif}
+.mini{background:#ffffff14;border:1px solid #ffffff2e;border-radius:30px;padding:6px 16px;font-size:14px}
+.feats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}
+.feats span{background:#2a2e66;border-radius:14px;padding:8px 12px;font-size:13px;box-shadow:0 4px 0 #14163a}
+#startBtn{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 6px 0 #a86a00,0 0 45px #ffcf5c}}
+.insta{background:linear-gradient(135deg,#f9a03f,#e1306c,#833ab4);box-shadow:0 6px 0 #5a2580}
